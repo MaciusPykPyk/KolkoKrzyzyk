@@ -42,3 +42,11 @@ h1 {
     font-weight: bold;
     cursor: pointer;
 }
+
+.pole.x {
+    color: blue;
+}
+
+.pole.o {
+    color: red;
+}
