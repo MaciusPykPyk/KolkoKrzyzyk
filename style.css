@@ -55,3 +55,67 @@ h1 {
     background-color: lightgreen;
     border-color: green;
 }
+
+.formularz {
+    margin-bottom: 20px;
+}
+.formularz {
+    display: flex;
+    flex-direction: column; /* Układa wszystkie elementy w pionie jeden pod drugim */
+    max-width: 400px;       /* Opcjonalnie: ogranicza szerokość formularza */
+}
+
+.formularz label {
+    display: block;
+    margin-top: 15px;
+    font-size: smaller;
+}
+
+.formularz input {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid gray;
+    border-radius: 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.formularz button {
+    display: block;
+    padding: 10px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6852c5;
+    color: white;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover:not(:disabled) {
+    background-color: #49369c;
+}
+
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+#blad {
+    color: red;
+}
+
+
+.wyniki {
+    padding: 5px;
+    background-color: #f2f2f2;
+    border-radius: 8px;
+}
+
+.wyniki h2 {
+    color: #333;
+}
+
+.wyniki p {
+    font-weight: bold;
+}

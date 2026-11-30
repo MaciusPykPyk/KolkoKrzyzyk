@@ -4,9 +4,12 @@ $(function() {
 
     let aktualnyGracz = "X";
 
+    let imieX = "";
+    let imieO = "";
+
     let rozpoczynajacyGracz = "X";
 
-    let graTrwa = true;
+    let graTrwa = false;
 
     const kombinacjeWygranej = [
         [0, 1, 2],
@@ -21,8 +24,9 @@ $(function() {
         [2, 4, 6]
     ];
 
-
-    pokazTure();
+    let wygraneX = 0;
+    let wygraneO = 0;
+    let remisy = 0;
     
     $(".pole").on("click", function() {
         
@@ -48,15 +52,13 @@ $(function() {
         }
 
         if(sprawdzWygrana()) {
-            $("#komunikat").text("Koniec - wygrał: " + aktualnyGracz);
-            graTrwa = false;
+            zakonczGre();
             return;
         }
 
         //jesli nie ma pustych pól to remis
         if (!plansza.includes("")) {
-            $("#komunikat").text("Remis");
-            graTrwa = false;
+            zakonczRemis();
             return;
         }
 
@@ -71,8 +73,16 @@ $(function() {
 
     function pokazTure() {
 
+        let imie;
+
+        if (aktualnyGracz === "X") {
+            imie = imieX;
+        } else {
+            imie = imieO;
+        }
+
         $("#komunikat").text(
-            "Ruch gracza: " + aktualnyGracz
+            "Ruch gracza: " + imie + " (" + aktualnyGracz + ")"
         );
 
     }
@@ -102,5 +112,86 @@ $(function() {
         }
 
         return false;
+    }
+
+    $("#rozpocznij").on("click", function() {
+
+        imieX = $("#imieX").val().trim();
+        imieO = $("#imieO").val().trim();
+
+        $("#blad").text("");
+
+        if (imieX === "" || imieO === "") {
+            $("#blad").text("Wpisz imiona obu graczy!");
+            return;
+        }
+
+        $("#imieX").prop("disabled", true);
+        $("#imieO").prop("disabled", true);
+        $("#rozpocznij").prop("disabled", true);
+
+        rozpocznijRunde();
+
+    });
+
+    function rozpocznijRunde() {
+
+        plansza = ["", "", "", "", "", "", "", "", ""];
+
+        aktualnyGracz = rozpoczynajacyGracz;
+
+        graTrwa = true;
+
+        $(".pole")
+            .text("")
+            .removeClass("x o wygrana");
+
+        pokazTure();
+
+    }
+
+    function zakonczGre() {
+
+        graTrwa = false;
+
+        let zwyciezca;
+
+        if (aktualnyGracz === "X") {
+
+            wygraneX++;
+            zwyciezca = imieX;
+
+        } else {
+
+            wygraneO++;
+            zwyciezca = imieO;
+
+        }
+
+        $("#komunikat").text("Wygrywa " + zwyciezca + "!");
+
+        aktualizujWyniki();
+    }
+
+    function zakonczRemis() {
+
+        graTrwa = false;
+
+        remisy++;
+
+        $("#komunikat").text("Remis");
+
+        aktualizujWyniki();
+
+    }
+
+    function aktualizujWyniki() {
+
+        $("#nazwaX").text(imieX + ": " + wygraneX);
+
+        $("#nazwaO").text(imieO + ": " + wygraneO);
+
+        $("#remisy").text("Remisy: " + remisy);
+
     }
 });
