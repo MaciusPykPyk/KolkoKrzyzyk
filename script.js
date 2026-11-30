@@ -200,7 +200,15 @@ $(function() {
     }
 
     $("#nowaRunda").on("click", function() {
+
+        if (rozpoczynajacyGracz === "X") {
+            rozpoczynajacyGracz = "O";
+        } else {
+            rozpoczynajacyGracz = "X";
+        }
+
         rozpocznijRunde();
+
     });
 
     $("#resetWynikow").on("click", function() {
