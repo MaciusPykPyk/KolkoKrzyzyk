@@ -7,6 +7,16 @@ body {
     color: #333;
 }
 
+h1,h2 {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 12px 6px;
+    margin: 0 0 6px 0;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
 .kontener {
     width: 400px;
     max-width: 95%;
@@ -14,10 +24,6 @@ body {
     padding: 20px;
     background-color: white;
     border-radius: 10px;
-}
-
-h1 {
-    color: #333;
 }
 
 #plansza {
@@ -58,10 +64,11 @@ h1 {
 .formularz {
     margin-bottom: 20px;
 }
+
 .formularz {
     display: flex;
-    flex-direction: column; /* Układa wszystkie elementy w pionie jeden pod drugim */
-    max-width: 400px;       /* Opcjonalnie: ogranicza szerokość formularza */
+    flex-direction: column;
+    max-width: 400px;
 }
 
 .formularz label {
@@ -104,17 +111,15 @@ button:disabled {
     color: red;
 }
 
-
 .wyniki {
-    padding: 5px;
+    width: 250px;
+    margin: 10px auto;
     background-color: #f2f2f2;
-    border-radius: 8px;
-}
-
-.wyniki h2 {
-    color: #333;
+    padding: 8px;
+    border-radius: 6px;
 }
 
 .wyniki p {
     font-weight: bold;
+    text-align: left;
 }
