@@ -1,3 +1,4 @@
+
 body {
     background-color: #eeeeee;
     font-family: Arial, sans-serif;
@@ -5,4 +6,39 @@ body {
     margin: 0;
     padding: 20px;
     color: #333;
+}
+
+.kontener {
+    width: 400px;
+    max-width: 95%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h1 {
+    color: #333;
+}
+
+#plansza {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    width: 300px;
+    margin: 20px auto;
+}
+
+.pole {
+    width: 96px;
+    height: 96px;
+    background-color: #eeeeee;
+    border: 2px solid #999999;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
 }
