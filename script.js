@@ -6,6 +6,7 @@ $(function() {
 
     let rozpoczynajacyGracz = "X";
 
+    pokazTure();
     
     $(".pole").on("click", function() {
 
@@ -33,6 +34,14 @@ $(function() {
             aktualnyGracz = "X";
         }
 
-
+        pokazTure();
     });
+
+    function pokazTure() {
+
+        $("#komunikat").text(
+            "Ruch gracza: " + aktualnyGracz
+        );
+
+    }
 });
