@@ -130,8 +130,10 @@ $(function() {
         $("#imieO").prop("disabled", true);
         $("#rozpocznij").prop("disabled", true);
 
-        rozpocznijRunde();
+        $("#nowaRunda").prop("disabled", true);
+        $("#resetWynikow").prop("disabled", false);
 
+        rozpocznijRunde();
     });
 
     function rozpocznijRunde() {
@@ -148,6 +150,7 @@ $(function() {
 
         pokazTure();
 
+         $("#nowaRunda").prop("disabled", true);
     }
 
     function zakonczGre() {
@@ -169,6 +172,7 @@ $(function() {
         }
 
         $("#komunikat").text("Wygrywa " + zwyciezca + "!");
+        $("#nowaRunda").prop("disabled", false);
 
         aktualizujWyniki();
     }
@@ -180,9 +184,9 @@ $(function() {
         remisy++;
 
         $("#komunikat").text("Remis");
+        $("#nowaRunda").prop("disabled", false);
 
         aktualizujWyniki();
-
     }
 
     function aktualizujWyniki() {
@@ -194,4 +198,23 @@ $(function() {
         $("#remisy").text("Remisy: " + remisy);
 
     }
+
+    $("#nowaRunda").on("click", function() {
+        rozpocznijRunde();
+    });
+
+    $("#resetWynikow").on("click", function() {
+
+        wygraneX = 0;
+        wygraneO = 0;
+        remisy = 0;
+
+        aktualizujWyniki();
+
+        rozpoczynajacyGracz = "X";
+
+        rozpocznijRunde();
+
+    });
+
 });
