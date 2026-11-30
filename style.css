@@ -50,3 +50,8 @@ h1 {
 .pole.o {
     color: red;
 }
+
+.pole.wygrana {
+    background-color: lightgreen;
+    border-color: green;
+}

@@ -6,6 +6,8 @@ $(function() {
 
     let rozpoczynajacyGracz = "X";
 
+    let graTrwa = true;
+
     const kombinacjeWygranej = [
         [0, 1, 2],
         [3, 4, 5],
@@ -24,6 +26,10 @@ $(function() {
     
     $(".pole").on("click", function() {
         
+        if (!graTrwa) {
+            return;
+        }
+
         let indeks = Number($(this).attr("data-index"));
 
         //zajetego pola nie mozna nadpisac
@@ -43,12 +49,14 @@ $(function() {
 
         if(sprawdzWygrana()) {
             $("#komunikat").text("Koniec - wygrał: " + aktualnyGracz);
+            graTrwa = false;
             return;
         }
 
         //jesli nie ma pustych pól to remis
         if (!plansza.includes("")) {
             $("#komunikat").text("Remis");
+            graTrwa = false;
             return;
         }
 
@@ -84,6 +92,11 @@ $(function() {
                 plansza[pole1] === plansza[pole2] &&
                 plansza[pole2] === plansza[pole3]
             ) {
+
+                $(".pole").eq(pole1).addClass("wygrana");
+                $(".pole").eq(pole2).addClass("wygrana");
+                $(".pole").eq(pole3).addClass("wygrana");
+
                 return true;
             }
         }
